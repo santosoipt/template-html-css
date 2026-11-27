@@ -1,0 +1,242 @@
+
+@use "../base/mixin" as *;
+
+.header {
+    position: relative;
+    z-index: 100;
+
+    &-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        @include sp(height, 70px);
+        @include sp(padding-inline, 20px);
+
+        @media screen and (min-width: 769px) {
+            @include pc(height, 90px);
+            @include pc(padding-inline, 40px);
+        }
+    }
+
+    // Logo
+    &-logo {
+        @include sp(width, 180px);
+        margin: 0;
+        flex-shrink: 0;
+
+        @media screen and (min-width: 769px) {
+            @include pc(width, 220px);
+        }
+
+        a {
+            display: block;
+        }
+
+        img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+    }
+
+    // Hamburger button
+    &-menu-btn {
+        position: relative;
+        z-index: 102;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        gap: 6px;
+        padding: 0;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+
+        @media screen and (min-width: 769px) {
+            display: none;
+        }
+
+        span {
+            display: block;
+            width: 100%;
+            height: 2px;
+            background-color: #333;
+            transition:
+                transform 0.3s ease,
+                opacity 0.3s ease;
+        }
+
+        &[aria-expanded="true"] {
+            span {
+                &:nth-child(1) {
+                    transform: translateY(8px) rotate(45deg);
+                }
+
+                &:nth-child(2) {
+                    opacity: 0;
+                }
+
+                &:nth-child(3) {
+                    transform: translateY(-8px) rotate(-45deg);
+                }
+            }
+        }
+    }
+
+    &-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+
+        width: 100%;
+        height: 100%;
+        border: none;
+        padding: 0;
+
+        background-color: rgb(0 0 0 / 50%);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+
+        &[hidden] {
+            display: none;
+        }
+
+        &.is-active {
+            opacity: 1;
+        }
+
+        @media screen and (min-width: 769px) {
+            display: none;
+        }
+    }
+
+    &-nav {
+        position: fixed;
+        top: 0;
+        right: 0;
+        z-index: 101;
+
+        display: flex;
+        flex-direction: column;
+
+        @include sp(width, 300px);
+        max-width: 85vw;
+        height: 100vh;
+        height: 100dvh;
+
+        @include sp(padding, 30px);
+        @include sp(gap, 30px);
+
+        background-color: #fff;
+
+        overflow-y: auto;
+
+        transform: translateX(100%);
+        visibility: hidden;
+        pointer-events: none;
+
+        transition:
+            transform 0.4s ease,
+            visibility 0.4s ease;
+
+        &.is-open {
+            transform: translateX(0);
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        @media screen and (min-width: 769px) {
+            position: static;
+
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+
+            width: auto;
+            max-width: none;
+            height: auto;
+
+            padding: 0;
+            gap: 0;
+
+            background-color: transparent;
+
+            overflow: visible;
+
+            transform: none;
+            visibility: visible;
+            pointer-events: auto;
+
+            transition: none;
+        }
+    }
+
+    // Navigation list
+    &-nav-list {
+        display: flex;
+        flex-direction: column;
+
+        @include sp(gap, 20px);
+
+        padding: 0;
+        margin: 0;
+        list-style: none;
+
+        @media screen and (min-width: 769px) {
+            flex-direction: row;
+            align-items: center;
+
+            @include pc(gap, 24px);
+        }
+    }
+
+    // Navigation item
+    &-nav-item {
+        a {
+            display: block;
+            color: #333;
+            text-decoration: none;
+
+            @include sp(font-size, 16px);
+
+            @media screen and (min-width: 769px) {
+                @include pc(font-size, 14px);
+            }
+
+            &[aria-current="page"] {
+                color: #0755a5;
+                font-weight: 700;
+            }
+        }
+    }
+
+    // Contact button
+    &-contact {
+        a {
+            display: block;
+            text-align: center;
+
+            @include sp(padding-block, 14px);
+            @include sp(padding-inline, 20px);
+
+            color: #fff;
+            background-color: #0755a5;
+            text-decoration: none;
+
+            @media screen and (min-width: 769px) {
+                @include pc(padding-block, 12px);
+                @include pc(padding-inline, 20px);
+                @include pc(font-size, 14px);
+            }
+        }
+    }
+}
+
+body.is-menu-open {
+    overflow: hidden;
+}

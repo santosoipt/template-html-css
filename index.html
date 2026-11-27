@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>会社名｜公式サイト</title>
+    <meta name="description" content="会社の紹介文をここに記載します。">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="会社名｜公式サイト">
+    <meta property="og:description" content="会社の紹介文をここに記載します。">
+    <meta property="og:url" content="https://www.example.com/">
+    <meta property="og:image" content="https://www.example.com/assets/img/ogp.jpg">
+    <meta property="og:site_name" content="会社名">
+    <meta property="og:locale" content="ja_JP">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="./assets/css/destyle.min.css">
+    <link rel="stylesheet" href="./assets/css/style.css">
+
+    <!-- JavaScript -->
+    <script src="./assets/js/common.js" defer></script>
+    <script src="./assets/js/page/top.js" defer></script>
+</head>
+
+<body>
+    <!-- Common Header -->
+    <header class="header"></header>
+
+    <!-- Main -->
+    <main class="index">
+        <!-- Slider -->
+        <section class="index-slider">
+            <div class="index-slider-inner">
+
+                <div class="slider">
+
+                    <!-- Main Slider -->
+                    <div class="slider-viewport">
+                        <div class="slider-track" id="slider-track"></div>
+                    </div>
+
+                    <!-- Navigation -->
+                    <div class="slider-controls">
+                        <button class="slider-prev" type="button" aria-label="前のスライド">
+                            &#10094;
+                        </button>
+
+                        <button class="slider-next" type="button" aria-label="次のスライド">
+                            &#10095;
+                        </button>
+                    </div>
+
+                    <!-- Thumbnails -->
+                    <div class="slider-thumbnails" id="slider-thumbnails"></div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Main Visual -->
+        <section class="index-mv">
+            <div class="index-mv-inner">
+
+                <div class="index-mv-content">
+                    <p class="index-mv-subtitle">
+                        SUBTITLE
+                    </p>
+
+                    <h2 class="index-mv-title">
+                        メインビジュアルの<br>
+                        キャッチコピー
+                    </h2>
+
+                    <p class="index-mv-text">
+                        会社の理念や事業内容を伝える紹介文を記載します。
+                    </p>
+
+                    <a class="index-mv-link" href="./about/">
+                        私たちについて
+                    </a>
+                </div>
+
+                <div class="index-mv-image">
+                    <img src="./assets/img/top/mv.jpg" alt="メインビジュアル">
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- About -->
+        <section class="index-about">
+            <div class="index-about-inner">
+
+                <div class="index-about-heading">
+                    <p class="index-about-en">ABOUT US</p>
+                    <h2 class="index-about-title">私たちについて</h2>
+                </div>
+
+                <div class="index-about-content">
+                    <p class="index-about-text">
+                        会社の理念や大切にしていること、
+                        事業に対する想いなどを紹介します。
+                    </p>
+
+                    <a class="index-about-link" href="./about/">
+                        会社概要を見る
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- Business -->
+        <section class="index-business">
+            <div class="index-business-inner">
+
+                <div class="index-business-heading">
+                    <p class="index-business-en">BUSINESS</p>
+                    <h2 class="index-business-title">事業案内</h2>
+                </div>
+
+                <ul class="index-business-list" id="index-business-list"></ul>
+
+                <div class="index-business-more">
+                    <a href="./business/">事業案内を見る</a>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- News -->
+        <section class="index-news">
+            <div class="index-news-inner">
+
+                <div class="index-news-heading">
+                    <p class="index-news-en">NEWS</p>
+                    <h2 class="index-news-title">お知らせ</h2>
+                </div>
+
+                <ul class="index-news-list" id="index-news-list"></ul>
+
+                <div class="index-news-more">
+                    <a href="./news/">お知らせ一覧を見る</a>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- Recruitment -->
+        <section class="index-recruit">
+            <div class="index-recruit-inner">
+
+                <div class="index-recruit-content">
+                    <p class="index-recruit-en">RECRUIT</p>
+                    <h2 class="index-recruit-title">採用情報</h2>
+
+                    <p class="index-recruit-text">
+                        私たちと一緒に働く仲間を募集しています。
+                    </p>
+
+                    <a class="index-recruit-link" href="./recruit/">
+                        採用情報を見る
+                    </a>
+                </div>
+
+                <div class="index-recruit-image">
+                    <img src="./assets/img/top/recruit.jpg" alt="採用情報のイメージ">
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- Contact -->
+        <section class="index-contact">
+            <div class="index-contact-inner">
+
+                <p class="index-contact-en">CONTACT</p>
+                <h2 class="index-contact-title">お問い合わせ</h2>
+
+                <p class="index-contact-text">
+                    ご質問やご相談など、お気軽にお問い合わせください。
+                </p>
+
+                <a class="index-contact-link" href="./contact/">
+                    お問い合わせはこちら
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Common Footer -->
+    <footer class="footer"></footer>
+</body>
+
+</html>

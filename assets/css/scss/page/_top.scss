@@ -1,0 +1,162 @@
+@use "../base/mixin" as *;
+
+.index-slider {
+    width: 100%;
+    overflow: hidden;
+
+    .index-slider-inner {
+        width: 100%;
+        margin: 0 auto;
+    }
+}
+
+.slider {
+    position: relative;
+    width: 100%;
+}
+
+// ==================================
+// Main Slider
+// ==================================
+
+.slider-viewport {
+    width: 100%;
+    overflow: hidden;
+}
+
+.slider-track {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: transform 0.5s ease;
+}
+
+.slider-slide {
+    flex: 0 0 80%;
+    overflow: hidden;
+    border-radius: 8px;
+
+    img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+    }
+}
+
+// ==================================
+// Navigation
+// ==================================
+
+.slider-controls {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    width: 90%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.slider-prev,
+.slider-next {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 50%;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+// ==================================
+// Thumbnails
+// ==================================
+
+.slider-thumbnails {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.slider-thumbnail {
+    flex: 0 0 18%;
+    overflow: hidden;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    opacity: 0.5;
+    cursor: pointer;
+    transition: opacity 0.3s, border-color 0.3s;
+
+    img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+    }
+
+    &.is-active {
+        border-color: #0755a5;
+        opacity: 1;
+    }
+}
+
+// ==================================
+// PC
+// ==================================
+
+@media screen and (min-width: 769px) {
+
+    .index-slider-inner {
+        max-width: 1200px;
+        @include pc(padding-left, 40px);
+        @include pc(padding-right, 40px);
+    }
+
+    .slider-track {
+        gap: 20px;
+    }
+
+    .slider-slide {
+        flex-basis: 70%;
+        border-radius: 12px;
+    }
+
+    .slider-controls {
+        width: 76%;
+    }
+
+    .slider-prev,
+    .slider-next {
+        width: 44px;
+        height: 44px;
+    }
+
+    .slider-thumbnails {
+        gap: 12px;
+        margin-top: 24px;
+    }
+
+    .slider-thumbnail {
+        flex-basis: 100px;
+    }
+}
+
+// ==================================
+// Reduced Motion
+// ==================================
+
+@media (prefers-reduced-motion: reduce) {
+    .slider-track,
+    .slider-thumbnail {
+        transition: none;
+    }
+}
+
+

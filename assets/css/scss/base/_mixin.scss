@@ -1,0 +1,28 @@
+
+@use "sass:math";
+
+// ==================================
+// SP: px to vw
+// Design reference: 375px
+// ==================================
+
+@mixin sp($property, $size, $min: null, $max: null) {
+    $value: math.div($size, 375px) * 100vw;
+
+    @if $min != null and $max != null {
+        #{$property}: clamp($min, $value, $max);
+    } @else {
+        #{$property}: $value;
+    }
+}
+
+
+// ==================================
+// PC: px to rem
+// Root font-size: 16px
+// ==================================
+
+@mixin pc($property, $size) {
+    #{$property}: math.div($size, 16px) * 1rem;
+}
+
